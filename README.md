@@ -22,6 +22,9 @@ org. GPL-3.0-or-later.
 3. In `meitou.json` set `id` (`<author-or-mod>.<name>`), `assemblies` and `entry`; keep the version only there.
    Ask for a number block if the mod will claim task types or dialogue codes, and fill in `## Numbers` below.
    In `.github/workflows/release.yml` set the tag prefix, `mod-folder` and `slug` (`<mod-name>`, as in the tag `<mod-name>-v<version>`).
+   Replace the line in `<Mod>/changes.json`: the What's new window players see after an update
+   ([what's new](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/whats-new.md)). Each version bump that changes what players
+   get adds an entry at its top.
 4. Open the `.slnx` in Visual Studio and press F5 ([docs/play.md](docs/play.md)).
 
 ## Numbers
@@ -39,7 +42,7 @@ the list against the block. Replace this paragraph with the mod's block line, e.
 - `engine/`: MeitouClient as a git submodule, pinned to the engine commit the mod builds against. `git pull` does not move it: after
   every pull run `powershell -ExecutionPolicy Bypass -File tools\Update-Local.ps1 -Clean -Build`
   ([keep clones current](docs/local-development.md#keep-clones-current)).
-- `<Mod>/`: the mod's project and `meitou.json`. `<Mod>.Tests/`: its tests (synthetic worlds, no game install needed).
+- `<Mod>/`: the mod's project, `meitou.json` and `changes.json` (the What's new list, newest first). `<Mod>.Tests/`: its tests (synthetic worlds, no game install needed).
   `<Mod>.Data/` (optional): a generator that writes `<Mod>.mod` from the installed game. `<Mod>/Structures/` (optional): `.glb` models
   imported as buildable structures on deploy ([docs/structures.md](docs/structures.md)).
 - `meitou.lock.json`: the framework releases the mods build against
