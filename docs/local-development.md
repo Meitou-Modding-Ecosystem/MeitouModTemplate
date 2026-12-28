@@ -170,3 +170,20 @@ powershell -ExecutionPolicy Bypass -File "$Ashen\tools\Update-Local.ps1" -Clean 
 - It ends with `Up to date` or a list of lines marked `FIX`.
 
 The next build downloads a framework again only when `meitou.lock.json` changed.
+
+## Kenshi commands
+
+The PowerShell commands `Update-KenshiMod` (pull, build and install every mod clone), `Publish-KenshiMod` (promote and release),
+`Update-SteamWorkshop` (upload releases with the Workshop Watcher) and `Start-Kenshi` come from GutenStructure
+([kenshi commands](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/kenshi-commands.md)). Install them once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$Ashen\tools\Install-KenshiCommands.ps1"
+```
+
+- It clones GutenStructure into `$Repos\GutenStructure` when there is none (`-GutenStructure <folder>` uses another clone), then adds a
+  marked block to both shells' profiles. Open a new PowerShell window to use the commands.
+- `-Uninstall` removes the block.
+- `Update-KenshiMod` picks every clone in its folder whose origin is in Meitou-Modding-Ecosystem, plus any mod clone (engine submodule or
+  `meitou.json`). `-Owner <you>,Meitou-Modding-Ecosystem` (or the `KENSHI_MOD_OWNERS` environment variable, comma-separated) picks every
+  repo of those GitHub accounts instead.
