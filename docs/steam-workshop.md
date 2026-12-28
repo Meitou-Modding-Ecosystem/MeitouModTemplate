@@ -4,6 +4,15 @@ You create the mod's Workshop item once, by hand, from a release ZIP. After that
 runs on your Windows PC and uploads each new GitHub release to that item on a schedule. All steps run in **Windows PowerShell** on your PC,
 signed in to the Steam account that will own the item.
 
+## This mod's page
+
+Fill this in once the item exists (step 5):
+
+- Item: `<item ID>` (`https://steamcommunity.com/sharedfiles/filedetails/?id=<item ID>`), watched by Workshop Watcher.
+- Description: [workshop/description.txt](workshop/description.txt), Steam BBCode, no double quotes or backslashes, at most 7900 characters
+  (`WorkshopPageTests`). Workshop Watcher uploads it with each release and adds `Requires MeitouClient <floor> or newer.` at the top from
+  `meitou.json`'s `gameVersion`, so leave the version out. Edit the description here, not on Steam.
+
 The commands use these values. Set them once per PowerShell window:
 
 ```powershell
@@ -30,8 +39,10 @@ marked **Pre-release**: the `example-mod-beta` and `example-mod-<version>-beta.<
 
 ## 1. Release the mod
 
-1. Merge `beta` into `main`, then open and merge a PR from `main` into `release` ([Branches](../README.md#branches)).
-2. Wait for the Release workflow on `release`. It tags the merge `<slug>-v<version>` with the version in `meitou.json` (for example
+1. Write the item's description in [workshop/description.txt](workshop/description.txt) (This mod's page) and merge it into `beta`. Workshop
+   Watcher reads it at the release's tag, so it must be in the release.
+2. Merge `beta` into `main`, then open and merge a PR from `main` into `release` ([Branches](../README.md#branches)).
+3. Wait for the Release workflow on `release`. It tags the merge `<slug>-v<version>` with the version in `meitou.json` (for example
    `example-mod-v0.1.0`) and creates a release with `<Mod>-<version>.zip` and `<Mod>-<version>.zip.sha256`. If that run fails before
    tagging, `powershell -ExecutionPolicy Bypass -File tools\Tag-Release.ps1` pushes the tag by hand (`-DryRun` only prints the commands).
 
@@ -92,7 +103,7 @@ $Dir = $Work.Replace('\', '/')
 | `previewfile` | Full path to the preview image. |
 | `visibility` | `0` public, `1` friends only, `2` private, `3` unlisted. Start with `2` and change it on the item's page. |
 | `title` | The item's name on the Workshop. Start it with `[Meitou]`, as other Meitou code mods do. |
-| `description` | One line of text. Write the full description on the item's page afterwards (it supports Steam's BBCode). |
+| `description` | One line of text. The full description comes from [workshop/description.txt](workshop/description.txt) (This mod's page). |
 | `changenote` | The first entry of the item's Change Notes tab. |
 
 Rules for values:
@@ -122,7 +133,7 @@ then run this one again. With `0`, it creates another item.
 On the item's page in Steam:
 
 1. Accept the Steam Workshop legal agreement if the page shows the banner. Until you do, only you can see the item.
-2. Write the full description.
+2. Leave the description: step 7's last command uploads [workshop/description.txt](workshop/description.txt) as it is at the release's tag.
 3. If the mod needs another Workshop mod (for example Rivalry Core), add it under **Add/Remove Required Items**. Subscribers are then
    asked to subscribe to it too. With the dependency in `meitou.json` `dependencies`, the launcher's Arrange puts it first in the load order.
 4. Change the visibility to **Public** when the page is ready.
@@ -134,10 +145,16 @@ powershell -ExecutionPolicy Bypass -File $Watcher add-item -Repo $Repo -AppId 23
 powershell -ExecutionPolicy Bypass -File $Watcher run -DryRun
 ```
 
-The dry run reports the current release as already uploaded. Remove `$Work` once it does.
+The dry run reports the current release as already uploaded. Remove `$Work` once it does. To put the release's description on the page now
+rather than with the next release:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File $Watcher run -Force -ItemId <item ID>
+```
 
 ## Each release after that
 
-Release the mod as in step 1. The watcher's next scheduled run downloads the ZIP, checks its SHA-256 and uploads it to the item, with the
-release title and link as the change note. It never changes the item's title, description, preview or visibility: change those on the
-item's page. `powershell -ExecutionPolicy Bypass -File $Watcher status` shows the schedule, the next run and the last upload.
+Release the mod as in step 1; a changed description reaches the page with the release that holds it. The watcher's next scheduled run
+downloads the ZIP, checks its SHA-256 and uploads it to the item, with the release title and link as the change note, and sets the
+description from [workshop/description.txt](workshop/description.txt). It never changes the item's title, preview or visibility: change
+those on the item's page. `powershell -ExecutionPolicy Bypass -File $Watcher status` shows the schedule, the next run and the last upload.

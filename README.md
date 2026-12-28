@@ -28,6 +28,8 @@ org. GPL-3.0-or-later.
    Replace the line in `<Mod>/changes.json`: the What's new window players see after an update
    ([what's new](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/whats-new.md)). Each version bump that changes what players
    get adds an entry at its top.
+   Replace `docs/workshop/description.txt` with the Steam Workshop description before the first release
+   ([docs/steam-workshop.md](docs/steam-workshop.md#this-mods-page)).
 4. Open the `.slnx` in Visual Studio and press F5 ([docs/play.md](docs/play.md)).
 
 ## Numbers
