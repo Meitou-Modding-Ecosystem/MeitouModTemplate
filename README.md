@@ -10,7 +10,7 @@ org. GPL-3.0-or-later.
   `.claude/skills/meitou-engine-release`.
 - Checking a built mod against the newest Meitou release (CI does it on every PR): [docs/refcheck.md](docs/refcheck.md).
 - Publishing the mod to the Steam Workshop for the first time, then on every release: [docs/steam-workshop.md](docs/steam-workshop.md).
-- Publishing each release to Nexus Mods too (optional, with the author's own key):
+- Publishing each release to Nexus Mods too (optional, with the author's own key; Actions, "Check Nexus setup" checks it):
   [GutenStructure docs/nexus-mods.md](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/nexus-mods.md).
 - Turning `.glb` models (Meshy, Hi3D, Blender) into buildable structures, no FCS needed: [docs/structures.md](docs/structures.md);
   getting a generated model's polycount, size and textures right first: [docs/model-prep.md](docs/model-prep.md).
