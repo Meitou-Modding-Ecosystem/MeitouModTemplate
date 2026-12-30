@@ -146,6 +146,9 @@ Then close Visual Studio and every terminal, reopen them, and build Play in each
 - It updates `$Engine` (cloned when missing) to the fork's head, fast-forward only, and sets the user environment variable
   `MeitouEngineDir` to it. Every mod repo's build, Play and Visual Studio then use that engine instead of the repo's `engine` submodule.
   The solution still lists the submodule's projects; the mods and Play don't use them.
+- The first build after `$Engine`'s head moves builds it, in Release only; every other build, in any repo and several at once, only
+  reads it, so nothing in it is locked or rebuilt (GutenStructure `docs/shared-engine.md`). `-p:MeitouBuildSharedEngine=true` builds it
+  every time.
 - Run it again to take the newest fork. `-Status` says which engine builds use. `-Off` removes the variable: each repo builds its own
   `engine` submodule again (restart Visual Studio and rebuild).
 - It stops without changing anything when `$Engine` has uncommitted changes. `-Path <folder>` uses another clone.
@@ -170,3 +173,20 @@ powershell -ExecutionPolicy Bypass -File "$Ashen\tools\Update-Local.ps1" -Clean 
 - It ends with `Up to date` or a list of lines marked `FIX`.
 
 The next build downloads a framework again only when `meitou.lock.json` changed.
+
+## Kenshi commands
+
+The PowerShell commands `Update-KenshiMod` (pull, build and install every mod clone), `Publish-KenshiMod` (promote and release),
+`Update-SteamWorkshop` (upload releases with the Workshop Watcher) and `Start-Kenshi` come from GutenStructure
+([kenshi commands](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/kenshi-commands.md)). Install them once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$Ashen\tools\Install-KenshiCommands.ps1"
+```
+
+- It clones GutenStructure into `$Repos\GutenStructure` when there is none (`-GutenStructure <folder>` uses another clone), then adds a
+  marked block to both shells' profiles. Open a new PowerShell window to use the commands.
+- `-Uninstall` removes the block.
+- `Update-KenshiMod` picks every clone in its folder whose origin is in Meitou-Modding-Ecosystem, plus any mod clone (engine submodule or
+  `meitou.json`). `-Owner <you>,Meitou-Modding-Ecosystem` (or the `KENSHI_MOD_OWNERS` environment variable, comma-separated) picks every
+  repo of those GitHub accounts instead.
