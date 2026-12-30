@@ -16,13 +16,13 @@ jobs:
   release-gate:
     permissions:
       contents: read
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/release-gate.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/release-gate.yml@70d71946382f5f1e16c3dbe1168366bc3cd10a46
 
   release:
     needs: release-gate
     permissions:
       contents: write
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@70d71946382f5f1e16c3dbe1168366bc3cd10a46
     with:
       mod-folder: ExampleMod
       slug: example-mod
@@ -30,3 +30,20 @@ jobs:
       test-project: .
       # true for a code mod without data: the zip gets an empty ExampleMod.mod. false when <Mod>.Data generates one.
       empty-data-mod: true
+
+  # Adds the release's zip to the mod's Nexus Mods page. Runs only with the repository variable NEXUS_FILE_ID set, and uploads only with
+  # NEXUS_API_KEY in the nexus-mods environment, passed by name (GutenStructure docs/nexus-mods.md); without them it does nothing.
+  nexus:
+    needs: release
+    if: needs.release.outputs.skipped != 'true' && vars.NEXUS_FILE_ID != ''
+    permissions:
+      contents: read
+    uses: TheIvoryDisaster/GutenStructure/.github/workflows/upload-nexus-mods.yml@4f63607ba05851e6a24726675860d5d7087ffd17
+    with:
+      mod-folder: ExampleMod
+      slug: example-mod
+      tag: ${{ needs.release.outputs.tag }}
+      file-id: ${{ vars.NEXUS_FILE_ID }}
+      mod-id: ${{ vars.NEXUS_MOD_ID }}
+    secrets:
+      NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}

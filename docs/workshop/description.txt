@@ -1,0 +1,11 @@
+[h1]Example Mod[/h1]
+
+What the mod does, in a sentence or two. Replace this text before the first release (docs/steam-workshop.md, This mod's page).
+
+[h2]Features[/h2]
+[list]
+[*]One line for each thing a player gets.
+[/list]
+
+[h2]Install[/h2]
+Subscribe, then enable the mod in the MeitouClient launcher.
