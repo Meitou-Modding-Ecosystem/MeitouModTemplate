@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Writes how Meitou dresses a race with chosen items as look.json (docs/look-export.md): every mesh drawn, the bone each attached part hangs from
+    at its offset, the textures, the hidden body parts. Blendshi's Import from Kenshi reads it onto its rig. It loads the game and the mods,
+    code mods' data phases included, so it needs the Kenshi install; tools\Export-Look.ps1 runs it.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>LookExport</RootNamespace>
+    <!-- tools/Directory.Build.props keeps the root settings out; the engine is this repo's submodule unless Meitou.user.props moved it. -->
+    <MeitouEngineDir Condition="'$(MeitouEngineDir)' == ''">$(MSBuildThisFileDirectory)../../engine/</MeitouEngineDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The game's mod host (code mods' data phases) and its material resolver (weapon textures). -->
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LookExport.Tests" />
+  </ItemGroup>
+
+</Project>
