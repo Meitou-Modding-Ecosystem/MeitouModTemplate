@@ -59,7 +59,7 @@ the list against the block. Replace this paragraph with the mod's block line, e.
 - `tools/`: `Update-Local.ps1`, the local pull and engine-pin check ([keep clones current](docs/local-development.md#keep-clones-current));
   `Install-KenshiCommands.ps1`, the shared PowerShell commands ([kenshi commands](docs/local-development.md#kenshi-commands));
   `Switch-Engine.ps1` and `Use-ForkEngine.ps1`, local engine switching ([play every mod on the fork](docs/local-development.md#play-every-mod-on-the-fork));
-  `refcheck.sh` and `RefCheck/`, the engine-reference check ([docs/refcheck.md](docs/refcheck.md)); `StructureImport/`, the model import ([docs/structures.md](docs/structures.md)); `model-info.py` and `prepare-model.py`,
+  `refcheck.sh` and `RefCheck/`, the engine-reference check ([docs/refcheck.md](docs/refcheck.md)); `StructureImport/`, the model import ([docs/structures.md](docs/structures.md)); `Import-Armour.ps1`, worn armour from a Blender rig file with the newest Blendshi ([docs/armour.md](docs/armour.md)); `model-info.py` and `prepare-model.py`,
   model checks and texture shrinking ([docs/model-prep.md](docs/model-prep.md)).
 - `Directory.Build.props` imports the engine's, so mods build with the game's settings (warnings are errors).
 - `Directory.Build.rsp` stamps the engine references as the oldest Meitou release the mods support, equal to each `gameVersion` floor: the
